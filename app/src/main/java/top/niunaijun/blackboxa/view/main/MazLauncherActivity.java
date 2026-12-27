@@ -541,7 +541,7 @@ public class MazLauncherActivity extends Activity {
             try {
                 if (!BlackBoxCore.get().isInstalled("com.google.android.gms", USER)) { gmsStat.setText("Install Google services first"); return; }
                 if (!BlackBoxCore.get().launchApk("com.google.android.gms", USER)) gmsStat.setText("Could not open Google settings");
-            } catch (Throwable t) { gmsStat.setText("Error: " + t.getMessage()); }
+            } catch (Throwable ex) { gmsStat.setText("Error: " + ex.getMessage()); }
         });
         LinearLayout.LayoutParams gsp = new LinearLayout.LayoutParams(-1, dp(48));
         gsp.topMargin = dp(10);
